@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tile match</title>
+<meta name="claude:search" content="A memory card matching game. Flip glazed ceramic tiles two at a time to find matching pairs of geometric symbols, with a move counter, timer and three board sizes. Looks like a patterned tile floor in teal, coral and mustard. Also known as concentration, pairs or a memory match game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="wrap">
+  <header>
+    <h1>Tile <span>match</span></h1>
+    <p class="lede">Flip two tiles at a time. Find every matching pair in as few moves as you can.</p>
+  </header>
+
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Board size">
+      <button type="button" data-level="easy" aria-pressed="false">Easy 4×3</button>
+      <button type="button" data-level="medium" aria-pressed="true">Medium 4×4</button>
+      <button type="button" data-level="hard" aria-pressed="false">Hard 6×6</button>
+    </div>
+    <button type="button" class="btn" id="restart">New game</button>
+  </div>
+
+  <div class="stats" aria-live="off">
+    <div class="stat"><small>Moves</small><b id="moves">0</b></div>
+    <div class="stat"><small>Time</small><b id="time">0:00</b></div>
+    <div class="stat"><small>Pairs</small><b id="pairs">0/8</b></div>
+    <div class="stat"><small>Best</small><b id="best">–</b></div>
+  </div>
+
+  <div class="board" id="board" role="group" aria-label="Tiles"></div>
+
+  <section class="win" id="win" role="status" aria-live="polite">
+    <h2 id="winTitle">Cleared!</h2>
+    <p id="winText"></p>
+    <button type="button" class="btn" id="again">Play again</button>
+  </section>
+
+  <p class="foot">Best score is fewest moves, kept in this browser for each board size.</p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
